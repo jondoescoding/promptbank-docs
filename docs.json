@@ -1,72 +1,113 @@
 {
   "$schema": "https://mintlify.com/docs.json",
-  "theme": "mint",
-  "name": "Mintlify Starter Kit",
+  "name": "Prompt Bank",
+  "theme": "luma",
   "colors": {
-    "primary": "#16A34A",
-    "light": "#07C983",
-    "dark": "#15803D"
+    "primary": "#ef7025",
+    "light": "#eec9bc",
+    "dark": "#4fa1ab"
   },
   "favicon": "/favicon.svg",
-  "navigation": {
-    "pages": [
-      {
-        "group": "Getting Started",
-        "pages": [
-          "index",
-          "quickstart"
-        ]
-      }
-    ],
-    "global": {
-      "anchors": [
-        {
-          "anchor": "Documentation",
-          "href": "https://mintlify.com/docs",
-          "icon": "book-open-cover"
-        },
-        {
-          "anchor": "Blog",
-          "href": "https://mintlify.com/blog",
-          "icon": "newspaper"
-        }
-      ]
-    }
-  },
-  "logo": {
-    "light": "/logo/light.svg",
-    "dark": "/logo/dark.svg"
-  },
   "navbar": {
-    "links": [
-      {
-        "label": "Support",
-        "href": "mailto:hi@mintlify.com"
-      }
-    ],
     "primary": {
       "type": "button",
-      "label": "Dashboard",
-      "href": "https://app.mintlify.com"
+      "label": "Go to Prompt Bank",
+      "href": "https://www.promptbank.club"
     }
   },
-  "contextual": {
-    "options": [
-      "copy",
-      "view",
-      "chatgpt",
-      "claude",
-      "perplexity",
-      "mcp",
-      "cursor",
-      "vscode"
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "authentication"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/prompts",
+              "concepts/vaults",
+              "concepts/generations"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/manage-prompts",
+              "guides/organize-vaults",
+              "guides/generate-media",
+              "guides/upload-images"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API Reference",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "api-reference/overview",
+              "api-reference/authentication",
+              "api-reference/errors"
+            ]
+          },
+          {
+            "group": "Prompts",
+            "pages": [
+              "api-reference/prompts/list",
+              "api-reference/prompts/create",
+              "api-reference/prompts/get",
+              "api-reference/prompts/update",
+              "api-reference/prompts/delete",
+              "api-reference/prompts/save-to-vault"
+            ]
+          },
+          {
+            "group": "Vaults",
+            "pages": [
+              "api-reference/vaults/list",
+              "api-reference/vaults/create",
+              "api-reference/vaults/get",
+              "api-reference/vaults/update",
+              "api-reference/vaults/delete",
+              "api-reference/vaults/fork",
+              "api-reference/vaults/list-prompts",
+              "api-reference/vaults/add-prompts",
+              "api-reference/vaults/remove-prompt",
+              "api-reference/vaults/move-prompt",
+              "api-reference/vaults/pin-prompt"
+            ]
+          },
+          {
+            "group": "Generations",
+            "pages": [
+              "api-reference/generations/queue"
+            ]
+          },
+          {
+            "group": "Uploads",
+            "pages": [
+              "api-reference/uploads/images"
+            ]
+          },
+          {
+            "group": "API Keys",
+            "pages": [
+              "api-reference/api-keys/list",
+              "api-reference/api-keys/create",
+              "api-reference/api-keys/reveal",
+              "api-reference/api-keys/revoke"
+            ]
+          }
+        ]
+      }
     ]
-  },
-  "footer": {
-    "socials": {
-      "x": "https://x.com/mintlify",
-      "github": "https://github.com/mintlify",
-      "linkedin": "https://linkedin.com/company/mintlify"
-    }
   }
 }
