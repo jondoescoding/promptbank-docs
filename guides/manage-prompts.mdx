@@ -53,7 +53,7 @@ The API returns the full prompt object wrapped in the standard response envelope
 
 <Step title="Create an image prompt">
 
-Image prompts target a specific model and can carry configuration like `aspectRatio` and `referenceMediaUrls`. The `modelId` field is **required** for `image` and `video` prompt types — it must match the pattern `fal-ai/...`. Supply a `vaultId` (integer) to add the prompt directly to an existing vault:
+Image prompts target a specific model and can carry configuration like `aspectRatio` and `referenceMediaUrls`. The `modelId` field is **required** for `image` and `video` prompt types — it must be a fal.ai endpoint ID from the model catalog, in the form `owner/model`, such as `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. Supply a `vaultId` (integer) to add the prompt directly to an existing vault:
 
 <CodeGroup>
 

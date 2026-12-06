@@ -37,7 +37,7 @@ All body fields are optional. Send only what you want to change.
 </ParamField>
 
 <ParamField body="modelId" type="string">
-  The API identifier for your model, such as Recraft V4.1. The value must match `^fal-ai/.+`. Required if you change `promptType` to `image` or `video` and no `modelId` is set.
+  The ID of a fal.ai model, in the form `owner/model`. The owner can be any publisher on fal.ai, for example `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. Required if you change `promptType` to `image` or `video` and no `modelId` is set.
 </ParamField>
 
 <ParamField body="aspectRatio" type="string">

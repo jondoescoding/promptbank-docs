@@ -29,7 +29,7 @@ Create a prompt in your account. Supply a title and the prompt text. For `image`
 </ParamField>
 
 <ParamField body="modelId" type="string">
-  The API identifier for your model, such as Recraft V4.1. The value must match `^fal-ai/.+`. **Required when `promptType` is `image` or `video`.**
+  The ID of a fal.ai model, in the form `owner/model`. The owner can be any publisher on fal.ai, for example `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. The ID can have a maximum of **160** characters. Prompt Bank checks that the model is active before it saves the prompt. **Required when `promptType` is `image` or `video`.**
 </ParamField>
 
 <ParamField body="aspectRatio" type="string">
