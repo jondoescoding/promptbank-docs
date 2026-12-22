@@ -1,10 +1,14 @@
 ---
 title: "Create prompt"
 sidebarTitle: "Create prompt"
-description: "Save a reusable prompt. Set its title and instructions, then choose a model for image or video prompts."
+description: "Save a reusable text prompt with a title and instructions of up to 100,000 characters."
 ---
 
-Create a prompt in your account. Supply a title and the prompt text. For `image` and `video` prompts, set `modelId` to the API identifier for your chosen model.
+Create a text prompt in your account. Supply a title and the prompt text.
+
+<Warning>
+  Member accounts cannot upload finished media. Prompt Bank creates `image` and `video` prompts when you generate the media. To make one, send a [generation request](/api-reference/generations/queue). A request that sends `promptType` `image` or `video`, `imageUrl`, or `referenceMediaUrls` to this endpoint returns `403`.
+</Warning>
 
 <Note>
   **POST** `https://www.promptbank.club/api/v1/prompts`
@@ -17,7 +21,7 @@ Create a prompt in your account. Supply a title and the prompt text. For `image`
 </ParamField>
 
 <ParamField body="prompt" type="string" required>
-  The full prompt text. Must be between **1** and **15,000** characters.
+  The full prompt text. The maximum is **100,000** characters for `text` prompts, and **15,000** characters for `image` and `video` prompts.
 </ParamField>
 
 <ParamField body="promptType" type="string" default="text">
@@ -55,12 +59,9 @@ curl -X POST https://www.promptbank.club/api/v1/prompts \
   -H 'Authorization: Bearer pb_live_...' \
   -H 'Content-Type: application/json' \
   -d '{
-    "title": "Cinematic sunset portrait",
-    "prompt": "A cinematic portrait at golden hour, warm tones, shallow depth of field",
-    "promptType": "image",
-    "modelId": "fal-ai/recraft/v4.1/text-to-image",
-    "platform": "fal.ai",
-    "aspectRatio": "4:5",
+    "title": "Product page writer",
+    "prompt": "Write a product page for {product}. Start with the problem it solves, then list three benefits.",
+    "promptType": "text",
     "vaultId": 7
   }'
 ```
@@ -71,10 +72,10 @@ curl -X POST https://www.promptbank.club/api/v1/prompts \
 {
   "data": {
     "id": 42,
-    "title": "Cinematic sunset portrait",
-    "prompt": "A cinematic portrait at golden hour, warm tones, shallow depth of field",
-    "promptType": "image",
-    "platform": "fal.ai",
+    "title": "Product page writer",
+    "prompt": "Write a product page for {product}. Start with the problem it solves, then list three benefits.",
+    "promptType": "text",
+    "platform": null,
     "status": "active",
     "images": [],
     "vaultIds": [7],

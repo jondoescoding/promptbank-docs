@@ -14,6 +14,10 @@ POST https://www.promptbank.club/api/v1/uploads/images
 
 **Required scope:** `prompts:write`
 
+<Warning>
+  This endpoint is not available to member accounts. It returns `403`. To use an image as a generation input, send any public image URL in `imageInput` or `referenceImageUrls`, or add the image in the generator on [promptbank.club](https://www.promptbank.club).
+</Warning>
+
 ---
 
 ## Step 1 — Request a signed upload URL

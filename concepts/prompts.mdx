@@ -18,12 +18,16 @@ Every prompt has a `promptType` that describes the kind of output it is intended
 
 Choosing the correct type keeps your vault organized and lets the API surface the right generation options when you use a prompt to queue a job.
 
+## How image and video prompts are made
+
+You do not upload finished images or videos to a prompt. When you generate media, Prompt Bank creates the `image` or `video` prompt and saves the exact words, the model, and the settings with it. A direct request to create one returns `403` for member accounts.
+
 ## Key fields
 
 | Field | Type | Description |
 |-------|------|-------------|
 | `title` | string | Human-readable name for the prompt. Required. Maximum 120 characters. |
-| `prompt` | string | The actual instruction text sent to the model. Required. Maximum 15,000 characters. |
+| `prompt` | string | The actual instruction text sent to the model. Required. Maximum 100,000 characters for `text` prompts, and 15,000 characters for `image` and `video` prompts. |
 | `promptType` | string | One of `image`, `text`, or `video`. Defaults to `text`. |
 | `modelId` | string | The API identifier for your model, such as Recraft V4.1. Must match `fal-ai/…`. Required when `promptType` is `image` or `video`. |
 | `aspectRatio` | string | Desired output dimensions, such as `16:9`, `1:1`, or `9:16`. Maximum 20 characters. |
@@ -53,7 +57,7 @@ When you read a prompt from the API, the returned object includes the following 
 
 Working with a prompt follows a predictable three-step pattern:
 
-1. **Create** — Send a `POST /api/v1/prompts` request with your instruction text, type, and any model configuration. The API returns a prompt object with a unique `id`.
+1. **Create** - For a `text` prompt, send a `POST /api/v1/prompts` request with your title and instruction text. For an `image` or `video` prompt, send a `POST /api/v1/generations` request. Prompt Bank creates the prompt when the generation finishes.
 2. **Save to a vault** — Prompts are saved into a vault automatically when you supply a `vaultId`, or land in your General vault by default. You can move them between vaults at any time.
 3. **Use in a generation** — Reference the prompt's text and configuration when calling `POST /api/v1/generations`. The generation runs asynchronously and saves its output back to a vault.
 
