@@ -51,49 +51,32 @@ The API returns the full prompt object wrapped in the standard response envelope
 
 </Step>
 
-<Step title="Create an image prompt">
+<Step title="Make an image prompt">
 
-Image prompts target a specific model and can carry configuration like `aspectRatio` and `referenceMediaUrls`. The `modelId` field is **required** for `image` and `video` prompt types — it must be a fal.ai endpoint ID from the model catalog, in the form `owner/model`, such as `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. Supply a `vaultId` (integer) to add the prompt directly to an existing vault:
+Prompt Bank creates `image` and `video` prompts when you generate the media. Send a `POST` request to `/api/v1/generations` with a `modelId` from the fal.ai model catalog. Supply a `vaultId` (integer) to save the result to an existing vault:
 
 <CodeGroup>
 
 ```bash curl
-curl -X POST https://www.promptbank.club/api/v1/prompts \
+curl -X POST https://www.promptbank.club/api/v1/generations \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "title": "Cyberpunk cityscape at dusk",
-    "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
-    "promptType": "image",
     "modelId": "fal-ai/recraft/v4.1/text-to-image",
+    "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
+    "generationType": "image",
     "aspectRatio": "16:9",
-    "platform": "artstation",
-    "vaultId": 42,
-    "referenceMediaUrls": [
-      "https://cdn.promptbank.club/refs/neon-ref-01.jpg"
-    ]
+    "vaultId": 42
   }'
 ```
 
 </CodeGroup>
 
-```json
-{
-  "data": {
-    "id": 1002,
-    "title": "Cyberpunk cityscape at dusk",
-    "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
-    "promptType": "image",
-    "platform": "artstation",
-    "status": "active",
-    "images": [],
-    "vaultIds": [42],
-    "createdAt": "2024-11-15T09:05:00Z",
-    "updatedAt": "2024-11-15T09:05:00Z"
-  },
-  "error": null
-}
-```
+The API returns `202 Accepted`. When the generation finishes, the new prompt and its image are in your vault. See the [Generate media guide](/guides/generate-media).
+
+<Note>
+Member accounts cannot create an `image` or `video` prompt with `POST /api/v1/prompts`. That request returns `403`.
+</Note>
 
 </Step>
 

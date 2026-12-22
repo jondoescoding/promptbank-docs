@@ -20,7 +20,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
   </Step>
 
   <Step title="Create your first prompt">
-    Send a `POST` request to `/api/v1/prompts` with a JSON body that describes your prompt. The `promptType` field tells Prompt Bank what kind of media you intend to generate, and `modelId` pins the prompt to a specific model.
+    Send a `POST` request to `/api/v1/prompts` with a JSON body that describes your prompt. This endpoint saves `text` prompts. Prompt Bank creates `image` and `video` prompts for you when you generate the media in the next step.
 
     <CodeGroup>
       ```bash curl
@@ -30,8 +30,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         -d '{
           "title": "Neon cityscape at dusk",
           "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed",
-          "promptType": "image",
-          "modelId": "fal-ai/recraft/v4.1/text-to-image"
+          "promptType": "text"
         }'
       ```
 
@@ -45,8 +44,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         body: JSON.stringify({
           title: 'Neon cityscape at dusk',
           prompt: 'A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed',
-          promptType: 'image',
-          modelId: 'fal-ai/recraft/v4.1/text-to-image',
+          promptType: 'text',
         }),
       });
 
@@ -62,7 +60,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         "id": "prompt_01j9abc123def456",
         "title": "Neon cityscape at dusk",
         "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed",
-        "promptType": "image",
+        "promptType": "text",
         "platform": null,
         "status": "active",
         "images": [],
@@ -76,7 +74,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
   </Step>
 
   <Step title="Queue a generation">
-    With your prompt created, submit it to `/api/v1/generations` to kick off an AI image generation job. Include the `modelId`, the full prompt text, and set `generationType` to `"image"`.
+    With your prompt created, send its text to `/api/v1/generations` to kick off an AI image generation job. Include the `modelId`, the full prompt text, and set `generationType` to `"image"`.
 
     <CodeGroup>
       ```bash curl

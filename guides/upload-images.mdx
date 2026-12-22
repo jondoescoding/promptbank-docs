@@ -6,6 +6,10 @@ description: "Learn how to upload PNG, JPEG, WebP, and GIF images to Prompt Bank
 
 Uploading images to Prompt Bank gives you a stable, CDN-hosted URL that you can attach to prompts as a reference image or pass directly into a generation job as an `imageInput`. Whether you're providing a style reference, a base image for image-to-image generation, or a visual for your prompt's `imageUrl` field, the upload flow is the same: request a signed upload URL, push the bytes directly to storage, then use the returned permanent URL in your API calls.
 
+<Warning>
+  This endpoint is not available to member accounts. It returns `403`. To use an image as a generation input, send any public image URL in `imageInput` or `referenceImageUrls`, or add the image in the generator on [promptbank.club](https://www.promptbank.club).
+</Warning>
+
 ## Supported formats and limits
 
 | Property | Details |

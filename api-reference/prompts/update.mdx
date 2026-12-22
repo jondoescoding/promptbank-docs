@@ -10,6 +10,10 @@ Partially update an existing prompt. You only need to include the fields you wan
   **PATCH** `https://www.promptbank.club/api/v1/prompts/{promptId}`
 </Note>
 
+<Warning>
+  Member accounts cannot upload finished media. Prompt Bank creates `image` and `video` prompts when you generate the media. To make one, send a [generation request](/api-reference/generations/queue). A request that sends `promptType` `image` or `video`, `imageUrl`, or `referenceMediaUrls` returns `403`.
+</Warning>
+
 ## Path parameters
 
 <ParamField path="promptId" type="integer" required>
@@ -25,7 +29,7 @@ All body fields are optional. Send only what you want to change.
 </ParamField>
 
 <ParamField body="prompt" type="string">
-  Updated prompt text. Must be between **1** and **15,000** characters.
+  Updated prompt text. The maximum is **100,000** characters for `text` prompts, and **15,000** characters for `image` and `video` prompts.
 </ParamField>
 
 <ParamField body="promptType" type="string">
