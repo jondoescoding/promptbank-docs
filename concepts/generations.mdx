@@ -20,24 +20,25 @@ Queuing a generation follows these steps:
 
 ## Supported generation types
 
-| Type | `generationType` value | Notes |
-|------|------------------------|-------|
-| Image | `image` | Static image output. Supports aspect ratio, batch count, and image-to-image inputs. Default when `generationType` is omitted. |
-| Video | `video` | Video clip output. Model availability varies — check fal.ai for supported video endpoints. |
+The model decides the output type. You do not set it.
+
+| Type | Models | Notes |
+|------|--------|-------|
+| Image | Text-to-image and image-to-image | Supports aspect ratio, batch count, and image inputs. |
+| Video | Text-to-video and image-to-video | Each job makes one video, and `batchCount` is ignored. |
 
 ## Key parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `modelId` | string | Yes | — | The API identifier for your model, such as Recraft V4.1. Use the identifier, not the display name. |
-| `prompt` | string | Yes | — | The instruction text for the model. Maximum 100,000 characters. |
-| `generationType` | string | No | `image` | `image` or `video`. |
+| `prompt` | string | Yes | — | The instruction text for the model. Maximum 15,000 characters. |
 | `aspectRatio` | string | No | `1:1` | Output dimensions, e.g. `16:9`, `1:1`, `9:16`, `4:3`. |
-| `batchCount` | integer | No | `1` | Number of outputs to generate in one job. Accepted values: `1`–`4`. |
+| `batchCount` | integer | No | `1` | Number of images to generate in one job. Accepted values: `1`-`4`. Video models always make one. |
 | `clientJobId` | string | No | — | An optional identifier you supply to correlate the job in your own system. |
 | `imageInput` | string (URI) | No | — | A single image URL used as the base for image-to-image generation. |
 | `imageInputs` | array (URI) | No | — | Up to 7 image URLs for models that accept multiple input images. |
-| `negativePrompt` | string | No | — | Describes what you want the model to avoid in the output. Maximum 100,000 characters. |
+| `negativePrompt` | string | No | — | Describes what you want the model to avoid in the output. Maximum 15,000 characters. |
 | `referenceImageUrls` | array (URI) | No | — | Up to 7 image URLs provided as style or content references. |
 | `parameters` | object | No | — | Model-specific parameters passed directly to the fal.ai endpoint. |
 | `vaultId` | integer | No | — | The numeric ID of the vault where output will be saved. Defaults to your General vault. |
@@ -68,7 +69,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/recraft/v4.1/text-to-image",
     "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
-    "generationType": "image",
     "aspectRatio": "16:9",
     "batchCount": 2,
     "vaultId": 42

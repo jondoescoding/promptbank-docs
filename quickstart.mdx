@@ -74,7 +74,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
   </Step>
 
   <Step title="Queue a generation">
-    With your prompt created, send its text to `/api/v1/generations` to kick off an AI image generation job. Include the `modelId`, the full prompt text, and set `generationType` to `"image"`.
+    With your prompt created, send its text to `/api/v1/generations` to kick off an AI image generation job. Include the `modelId` and the full prompt text. The model decides whether you get an image or a video.
 
     <CodeGroup>
       ```bash curl
@@ -83,8 +83,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         -H "Content-Type: application/json" \
         -d '{
           "modelId": "fal-ai/recraft/v4.1/text-to-image",
-          "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed",
-          "generationType": "image"
+          "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed"
         }'
       ```
 
@@ -98,7 +97,6 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         body: JSON.stringify({
           modelId: 'fal-ai/recraft/v4.1/text-to-image',
           prompt: 'A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed',
-          generationType: 'image',
         }),
       });
 

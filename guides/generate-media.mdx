@@ -8,7 +8,7 @@ The Prompt Bank generation API lets you queue image and video creation jobs with
 
 ## Generate an image
 
-Send a `POST /api/v1/generations` request with `generationType: "image"` and a fal.ai `modelId`. The request requires the `prompts:write` scope. The example below uses Recraft v4.1:
+Send a `POST /api/v1/generations` request with the `modelId` of a fal.ai image model. The request requires the `prompts:write` scope. The example below uses Recraft v4.1:
 
 ```bash
 curl -X POST https://www.promptbank.club/api/v1/generations \
@@ -17,7 +17,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/recraft/v4.1/text-to-image",
     "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
-    "generationType": "image",
     "aspectRatio": "16:9",
     "vaultId": 42
   }'
@@ -41,7 +40,7 @@ The generated image will appear in vault `42` once the fal.ai job completes. Use
 
 ## Generate a video
 
-Use `generationType: "video"` and a video-capable fal.ai endpoint. Everything else works the same as an image generation:
+Use the `modelId` of a fal.ai video model. The model decides the output type, so everything else works the same. Each job makes one video:
 
 ```bash
 curl -X POST https://www.promptbank.club/api/v1/generations \
@@ -50,7 +49,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/kling-video/v1.6/standard/text-to-video",
     "prompt": "A slow aerial pan over a rain-soaked cyberpunk city at night, neon signs flickering, steam rising from grates, cinematic",
-    "generationType": "video",
     "aspectRatio": "16:9",
     "vaultId": 42
   }'
@@ -71,7 +69,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/recraft/v4.1/image-to-image",
     "prompt": "Transform into a watercolor painting, soft washes of color, visible brushwork, paper texture",
-    "generationType": "image",
     "imageInput": "https://cdn.promptbank.club/uploads/my-photo.jpg",
     "aspectRatio": "1:1",
     "vaultId": 42
@@ -87,7 +84,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/flux/dev/image-to-image",
     "prompt": "Merge these styles into a single cohesive landscape",
-    "generationType": "image",
     "imageInputs": [
       "https://cdn.promptbank.club/uploads/style-a.jpg",
       "https://cdn.promptbank.club/uploads/style-b.jpg"
@@ -109,7 +105,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/recraft/v4.1/text-to-image",
     "prompt": "Portrait of a botanist surrounded by exotic plants, natural light, film grain, 35mm",
-    "generationType": "image",
     "aspectRatio": "4:3",
     "batchCount": 4,
     "vaultId": 42
@@ -129,7 +124,6 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   -d '{
     "modelId": "fal-ai/recraft/v4.1/text-to-image",
     "prompt": "Minimalist product shot, white background, soft shadows",
-    "generationType": "image",
     "vaultId": 99
   }'
 ```
