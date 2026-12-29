@@ -1,7 +1,7 @@
 ---
 title: "Errors"
 sidebarTitle: "Errors"
-description: "Reference for Prompt Bank API error responses. Covers HTTP status codes 400, 401, and 404, the error response format, and how to handle each error type."
+description: "Reference for Prompt Bank API error responses. Covers HTTP status codes, the error response format, and how to handle each error type."
 ---
 
 When the Prompt Bank API cannot fulfill a request it returns an error response. Every error follows the same `{ data, error }` envelope used by successful responses: `data` is `null`, and `error` contains a human-readable description of what went wrong. An optional `details` object provides field-level information when available.
@@ -16,7 +16,7 @@ When the Prompt Bank API cannot fulfill a request it returns an error response. 
 }
 ```
 
-`details` is always present on error responses. For validation errors (`400`) it may contain a map of field names to specific issues. For other error types it is typically an empty object `{}`.
+`details` is always present on error responses. For validation errors (`400`) it has `formErrors` and `fieldErrors`. For other error types it is typically an empty object `{}`.
 
 ## Error codes
 
@@ -38,28 +38,27 @@ When the Prompt Bank API cannot fulfill a request it returns an error response. 
     ```json
     {
       "data": null,
-      "error": "Validation failed.",
+      "error": "Invalid prompt payload",
       "details": {
-        "title": "This field is required."
+        "formErrors": [],
+        "fieldErrors": { "title": ["Invalid input"] }
       }
     }
     ```
   </Accordion>
 
   <Accordion title="401 Unauthorized">
-    **Meaning:** The request did not include a valid API key, or the key lacks permission to perform the requested operation.
+    **Meaning:** The request did not include a valid API key.
 
     **Common causes:**
     - The `Authorization` header is missing entirely.
     - The header value is malformed — for example, missing the `Bearer ` prefix or including extra whitespace.
     - The API key has been revoked in the dashboard.
-    - The API key does not have the `prompts:write` scope required by a write endpoint.
 
     **How to fix:**
     1. Ensure the header is present on every request: `Authorization: Bearer pb_live_...`
     2. Confirm the key is active by checking your dashboard.
-    3. If the key is active but the error persists on a write endpoint, verify the key has the `prompts:write` scope.
-    4. If the key was lost or compromised, revoke it and create a new one.
+    3. If the key was lost or compromised, revoke it and create a new one.
 
     **Example:**
     ```json
@@ -100,7 +99,11 @@ When the Prompt Bank API cannot fulfill a request it returns an error response. 
 | Status code | Name | Typical cause |
 |-------------|------|---------------|
 | `400` | Bad Request | Invalid or missing request body / query parameters |
-| `401` | Unauthorized | Missing, malformed, revoked, or insufficient-scope API key |
+| `401` | Unauthorized | Missing, malformed or revoked API key |
+| `402` | Payment required | Not enough credits for a generation |
+| `403` | Forbidden | Missing scope, or the account may not do this |
+| `409` | Conflict | The request conflicts with the current state |
+| `429` | Too many requests | Wait, then try again |
 | `404` | Not Found | Prompt, vault, or API key does not exist |
 
 <Tip>

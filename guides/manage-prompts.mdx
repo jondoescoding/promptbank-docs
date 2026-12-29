@@ -23,7 +23,8 @@ curl -X POST https://www.promptbank.club/api/v1/prompts \
   -d '{
     "title": "Blog post intro writer",
     "prompt": "Write a compelling opening paragraph for a blog post about {topic}. Use an engaging hook, establish the problem the reader faces, and end with a clear transition into the body of the post. Tone: conversational and informative.",
-    "promptType": "text"
+    "promptType": "text",
+    "platform": "ChatGPT"
   }'
 ```
 
@@ -38,8 +39,8 @@ The API returns the full prompt object wrapped in the standard response envelope
     "title": "Blog post intro writer",
     "prompt": "Write a compelling opening paragraph for a blog post about {topic}. Use an engaging hook, establish the problem the reader faces, and end with a clear transition into the body of the post. Tone: conversational and informative.",
     "promptType": "text",
-    "platform": null,
-    "status": "active",
+    "platform": "ChatGPT",
+    "status": "completed",
     "images": [],
     "vaultIds": [],
     "createdAt": "2024-11-15T09:00:00Z",
@@ -112,7 +113,7 @@ curl "https://www.promptbank.club/api/v1/prompts?limit=20&type=image" \
       "prompt": "A vast cyberpunk city at dusk...",
       "promptType": "image",
       "platform": "artstation",
-      "status": "active",
+      "status": "completed",
       "images": [],
       "vaultIds": [42],
       "createdAt": "2024-11-15T09:05:00Z",
@@ -120,7 +121,7 @@ curl "https://www.promptbank.club/api/v1/prompts?limit=20&type=image" \
     }
   ],
   "pagination": {
-    "nextCursor": "cur_01hxyzpage2token"
+    "nextCursor": "20"
   },
   "error": null
 }
@@ -133,7 +134,7 @@ Pass the `pagination.nextCursor` value as the `cursor` query parameter to retrie
 <CodeGroup>
 
 ```bash curl
-curl "https://www.promptbank.club/api/v1/prompts?limit=20&type=image&cursor=cur_01hxyzpage2token" \
+curl "https://www.promptbank.club/api/v1/prompts?limit=20&type=image&cursor=20" \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
@@ -178,7 +179,7 @@ curl -X PATCH https://www.promptbank.club/api/v1/prompts/1002 \
     "prompt": "A vast cyberpunk city at dusk, towering neon-lit skyscrapers reflected in rain-soaked streets, volumetric fog, cinematic composition, 8k detail",
     "promptType": "image",
     "platform": "artstation",
-    "status": "active",
+    "status": "completed",
     "images": [],
     "vaultIds": [42],
     "createdAt": "2024-11-15T09:05:00Z",
@@ -201,11 +202,11 @@ curl -X DELETE https://www.promptbank.club/api/v1/prompts/1001 \
 
 </CodeGroup>
 
-A successful deletion returns HTTP `200` with an empty `data` field:
+A successful deletion returns HTTP `200`:
 
 ```json
 {
-  "data": null,
+  "data": { "deleted": true },
   "error": null
 }
 ```

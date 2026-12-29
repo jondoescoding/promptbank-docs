@@ -16,18 +16,25 @@ DELETE https://www.promptbank.club/api/v1/api-keys/{keyId}
 
 ## Path parameters
 
-<ParamField path="keyId" type="string (UUID)" required>
+<ParamField path="keyId" type="string" required>
   The unique identifier of the API key you want to revoke. You can find this value in the `id` field returned by the [List keys](/api-reference/api-keys/list) endpoint.
 </ParamField>
 
 ## Response — 200 OK
 
-A successful revocation returns HTTP `200` with a confirmation body.
+A successful revocation returns HTTP `200` with the revoked key.
 
 ```json
 {
   "data": {
-    "success": true
+    "id": "12",
+    "name": "Production Backend",
+    "keyPrefix": "pb_live_f47a",
+    "scopes": ["prompts:read", "prompts:write", "vaults:read", "vaults:write"],
+    "lastUsedAt": null,
+    "revokedAt": "2026-12-01T12:00:00Z",
+    "expiresAt": null,
+    "createdAt": "2026-11-01T12:00:00Z"
   },
   "error": null
 }
@@ -36,7 +43,7 @@ A successful revocation returns HTTP `200` with a confirmation body.
 ## Example
 
 ```bash
-curl -X DELETE https://www.promptbank.club/api/v1/api-keys/f47ac10b-58cc-4372-a567-0e02b2c3d479
+curl -X DELETE https://www.promptbank.club/api/v1/api-keys/12
 ```
 
 <Warning>

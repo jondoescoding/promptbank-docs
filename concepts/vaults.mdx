@@ -7,7 +7,7 @@ description: "Use vaults to organize your prompts. Learn about visibility settin
 A vault groups related prompts under a name. You can create a vault for a theme, client, or workflow. You can keep a vault private or change its visibility to share it.
 
 <Note>
-Every Prompt Bank account comes with a **General vault** (`isSystem: true`) that is created automatically. It acts as the default destination for any prompt or generation output that doesn't specify a `vaultId`. You cannot delete the General vault.
+Every Prompt Bank account comes with a **General vault** (`isSystem: true`) that is created automatically. It acts as the default destination for any prompt or generation output that doesn't specify a `vaultId`. You can rename, share or delete it. If you delete it, your oldest other vault becomes the default.
 </Note>
 
 ## Visibility levels
@@ -26,11 +26,11 @@ You can change a vault's visibility at any time by sending a `PATCH /api/v1/vaul
 
 | Operation | Endpoint | Notes |
 |-----------|----------|-------|
-| Create | `POST /api/v1/vaults` | Supply `name` (max 50 chars), optional `description` (max 200 chars), and `visibility`. |
+| Create | `POST /api/v1/vaults` | Supply `name` (max 50 chars), optional `description` (max 300 chars), and `visibility`. |
 | Read | `GET /api/v1/vaults/{vaultId}` | Returns the full vault object including `promptCount`. |
 | Update | `PATCH /api/v1/vaults/{vaultId}` | Partial update — send only the fields you want to change. |
 | Fork | `POST /api/v1/vaults/{vaultId}/fork` | Copies all prompts into a new vault owned by you. |
-| Delete | `DELETE /api/v1/vaults/{vaultId}` | Permanently deletes the vault and removes its prompt associations. System vaults cannot be deleted. |
+| Delete | `DELETE /api/v1/vaults/{vaultId}` | Deletes an empty vault. You cannot delete your last vault. |
 
 ## Managing prompts in a vault
 
@@ -68,7 +68,7 @@ The vault object returned by the API contains the following fields:
 | `accessType` | Indicates how the requesting user is accessing the vault (e.g., as owner or viewer). |
 | `isLocked` | Whether the vault is locked from edits. |
 | `coverImageUrl` | Optional URL for a cover image displayed on the vault page. |
-| `isSystem` | `true` for the automatically created General vault, `false` for all others. |
+| `isSystem` | `true` for your default vault. |
 | `promptCount` | Number of prompts currently in the vault. |
 | `createdAt` | ISO 8601 timestamp of creation. |
 | `updatedAt` | ISO 8601 timestamp of the last update. |

@@ -28,15 +28,15 @@ The API responds with `202 Accepted` to confirm your job is queued:
 {
   "data": {
     "success": true,
-    "clientJobId": "my-job-001",
+    "clientJobId": "7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01",
     "falRequestId": "fal-req-abc123def456",
-    "statusUrl": "https://www.promptbank.club/api/v1/generations/my-job-001/status"
+    "statusUrl": "https://queue.fal.run/..."
   },
   "error": null
 }
 ```
 
-The generated image will appear in vault `42` once the fal.ai job completes. Use the `statusUrl` from the response to check progress.
+The generated image will appear in vault `42` once the fal.ai job completes. Use [Get generation](/api-reference/generations/status) to check progress.
 
 ## Generate a video
 
@@ -54,7 +54,7 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   }'
 ```
 
-Video jobs typically take longer to process than image jobs. Use the returned `statusUrl` to check progress, or wait for the asset to appear in your vault.
+Video jobs typically take longer to process than image jobs. Use [Get generation](/api-reference/generations/status) to check progress.
 
 ## Image-to-image
 
@@ -132,17 +132,15 @@ You can retrieve the output later by listing prompts in that vault: `GET /api/v1
 
 ## Tracking the generation
 
-The `202 Accepted` response includes a `statusUrl` you can poll to check the state of your job:
+Read the job with its `clientJobId` until `state` is `saved` or `refunded`:
 
 ```bash
-curl "https://www.promptbank.club/api/v1/generations/my-job-001/status" \
+curl https://www.promptbank.club/api/v1/generations/7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01 \
   -H "Authorization: Bearer YOUR_API_KEY"
 ```
 
-Poll the `statusUrl` until the job reaches a terminal state, or simply wait for the generated asset to appear in your vault.
-
 <Tip>
-The `clientJobId` is an **optional** identifier you supply when submitting the generation request. Providing your own value (for example, a UUID tied to a user action in your application) lets you correlate the job back to your own records, deduplicate retries, and look up the `statusUrl` by a stable key you control. If you omit `clientJobId`, one is generated automatically and returned in the `202` response.
+`clientJobId` is optional. If you send your own UUID, a retry does not start a second run.
 </Tip>
 
 ## Next steps

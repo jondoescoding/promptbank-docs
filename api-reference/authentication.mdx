@@ -50,10 +50,13 @@ payload = resp.json()  # { "data": [...], "error": null }
 Each API key carries one or more scopes that control which operations it can perform.
 
 | Scope | Permitted operations |
-|-------|----------------------|
-| `prompts:write` | Create, update, delete prompts and vaults; trigger generations; upload images |
+|---|---|
+| `prompts:read` | Read prompts, models and generations. |
+| `prompts:write` | Create, change and delete prompts. Start generations. Upload files. |
+| `vaults:read` | Read vaults and their prompts. |
+| `vaults:write` | Create, change and delete vaults. Add, move and pin prompts. |
 
-Write endpoints — such as `POST /prompts`, `POST /generations`, or `DELETE /vaults/{vaultId}` — require the `prompts:write` scope. Sending a request to a write endpoint with a key that lacks this scope returns `401 Unauthorized`.
+New keys have all four scopes. A missing scope returns `403`. Call [Get account](/api-reference/account/me) to see the scopes of a key.
 
 ## Creating API keys
 
@@ -67,11 +70,4 @@ See the [API keys reference](/api-reference/api-keys/list) for full details on c
 
 ## 401 Unauthorized
 
-If you receive a `401 Unauthorized` response, the most common causes are:
-
-- **Missing header** — The `Authorization` header was not included in the request.
-- **Malformed header** — The value does not start with `Bearer ` (note the space), or the key is truncated.
-- **Invalid or revoked key** — The key does not exist or has been revoked in the dashboard.
-- **Insufficient scope** — The key exists but lacks the `prompts:write` scope required by the endpoint.
-
-To resolve a `401`, verify that the header is present and correctly formatted, confirm the key is active in your dashboard, and ensure the key has the required scope for the operation you are attempting.
+A `401` means that the `Authorization` header is missing or wrong, or that the key is revoked.

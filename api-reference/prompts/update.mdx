@@ -1,95 +1,72 @@
 ---
 title: "Update prompt"
 sidebarTitle: "Update prompt"
-description: "Partially update a prompt with PATCH. Send only the fields you want to change — omitted fields stay untouched. Returns the full updated prompt object."
+description: "Change a prompt's text, settings or references."
 ---
-
-Partially update an existing prompt. You only need to include the fields you want to change — any fields you omit remain exactly as they are. This makes it easy to rename a prompt, adjust an aspect ratio, or swap out the model without having to re-send the entire object.
 
 <Note>
   **PATCH** `https://www.promptbank.club/api/v1/prompts/{promptId}`
 </Note>
 
-<Warning>
-  Member accounts cannot upload finished media. Prompt Bank creates `image` and `video` prompts when you generate the media. To make one, send a [generation request](/api-reference/generations/queue). A request that sends `promptType` `image` or `video`, `imageUrl`, or `referenceMediaUrls` returns `403`.
-</Warning>
-
-## Path parameters
+Required scope: `prompts:write`. You can change your own prompts. Prompt Bank's own accounts can also change the reference media of any prompt, by its ID. They cannot change anything else on it. There, they can add outside URLs or their own uploads only.
 
 <ParamField path="promptId" type="integer" required>
-  The unique numeric ID of the prompt you want to update.
+  The prompt ID.
 </ParamField>
 
 ## Request body
 
-All body fields are optional. Send only what you want to change.
+Send one or more fields. The API refuses other fields with `400`. You cannot change output media. To change vaults, use [Save to vault](/api-reference/prompts/save-to-vault) or the vault endpoints.
 
 <ParamField body="title" type="string">
-  Updated display name for the prompt. Must be between **1** and **120** characters.
+  1 to 120 characters.
 </ParamField>
 
 <ParamField body="prompt" type="string">
-  Updated prompt text. The maximum is **100,000** characters for `text` prompts, and **15,000** characters for `image` and `video` prompts.
+  The new prompt text.
 </ParamField>
 
 <ParamField body="promptType" type="string">
-  Updated prompt modality. Accepted values: `image`, `text`, `video`.
+  `text`, `image` or `video`. A prompt with output media cannot become `text`.
 </ParamField>
 
 <ParamField body="platform" type="string">
-  Updated platform label.
+  The tool the prompt is for.
 </ParamField>
 
 <ParamField body="modelId" type="string">
-  The ID of a fal.ai model, in the form `owner/model`. The owner can be any publisher on fal.ai, for example `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. Required if you change `promptType` to `image` or `video` and no `modelId` is set.
+  A fal.ai model ID.
 </ParamField>
 
 <ParamField body="aspectRatio" type="string">
-  Updated output aspect ratio, e.g. `"16:9"`. Maximum **20** characters.
+  Such as `16:9`.
 </ParamField>
 
-<ParamField body="vaultId" type="integer">
-  Add the prompt to the vault with this ID. To remove a prompt from a vault, use the vault membership endpoint instead.
-</ParamField>
+## Reference media
 
-<ParamField body="imageUrl" type="string">
-  Updated URI for the image associated with this prompt.
-</ParamField>
+<Warning>
+  Member accounts cannot attach or remove references. These fields return `403`.
+</Warning>
+
+Output media does not change. A reference change applies completely or not at all. If another edit changed the references first, the API returns `409`: read the prompt and try again.
 
 <ParamField body="referenceMediaUrls" type="array">
-  Replacement array of up to **10** reference media URIs. This overwrites the existing list entirely.
+  Replaces all references. `[]` removes all of them. Do not send it with the two fields below.
 </ParamField>
 
-## Example request
+<ParamField body="addReferenceMediaUrls" type="array">
+  Adds references after the current ones. A prompt holds 10 maximum.
+</ParamField>
+
+<ParamField body="removeReferenceImageIds" type="array">
+  Removes references by their `images[].id`.
+</ParamField>
 
 ```bash
 curl -X PATCH https://www.promptbank.club/api/v1/prompts/42 \
-  -H 'Authorization: Bearer pb_live_...' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "title": "Cinematic sunset portrait — golden hour edit",
-    "aspectRatio": "16:9"
-  }'
+  -H "Authorization: Bearer pb_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Product page writer, short", "removeReferenceImageIds": [31]}'
 ```
 
-## Example response
-
-```json
-{
-  "data": {
-    "id": 42,
-    "title": "Cinematic sunset portrait — golden hour edit",
-    "prompt": "A cinematic portrait at golden hour, warm tones, shallow depth of field",
-    "promptType": "image",
-    "platform": "fal.ai",
-    "status": "active",
-    "images": [],
-    "vaultIds": [7],
-    "createdAt": "2024-06-01T12:00:00Z",
-    "updatedAt": "2024-06-03T08:42:00Z"
-  },
-  "error": null
-}
-```
-
-A successful update returns HTTP **200 OK** with the full, updated prompt object. Note that `updatedAt` reflects the timestamp of this change.
+The response is `200` with the [prompt](/api-reference/prompts/get).

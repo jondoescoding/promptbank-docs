@@ -60,12 +60,14 @@ The key format is `pb_live_` followed by a public identifier, an underscore, and
 
 API keys carry permission scopes that control which operations they can perform.
 
-| Scope | Description |
+| Scope | Permitted operations |
 |---|---|
-| `prompts:read` | Read prompts and vault contents. Granted to all keys by default. |
-| `prompts:write` | Create, update, delete prompts, queue generations, and upload images. Required for any write operation. |
+| `prompts:read` | Read prompts, models and generations. |
+| `prompts:write` | Create, change and delete prompts. Start generations. Upload files. |
+| `vaults:read` | Read vaults and their prompts. |
+| `vaults:write` | Create, change and delete vaults. Add, move and pin prompts. |
 
-You can verify a key's assigned scopes by calling `GET /api/v1/api-keys/{keyId}`.
+New keys have all four scopes. Call [Get account](/api-reference/account/me) to see the scopes and role of a key. A missing scope returns `403`.
 
 ## Security best practices
 
@@ -86,6 +88,7 @@ The following HTTP status codes relate directly to authentication and access fai
 | Status code | Meaning | Common cause |
 |---|---|---|
 | `401 Unauthorized` | Missing or invalid Bearer token | The `Authorization` header is absent, the token is malformed, or the key has been revoked. |
+| `403 Forbidden` | Not allowed | The key lacks the scope, or the account may not do this. |
 | `404 Not Found` | Resource does not exist | The resource ID in the path does not exist, or it belongs to another account your key cannot access. |
 
 All error responses follow the standard envelope format: `{ "data": null, "error": "message", "details": {} }`.

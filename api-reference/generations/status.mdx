@@ -1,0 +1,39 @@
+---
+title: "Get generation"
+sidebarTitle: "Get generation"
+description: "Read the state of a generation."
+---
+
+<Note>
+  **GET** `https://www.promptbank.club/api/v1/generations/{clientJobId}`
+</Note>
+
+Required scope: `prompts:read`.
+
+<ParamField path="clientJobId" type="string (UUID)" required>
+  The `clientJobId` of the run.
+</ParamField>
+
+```json
+{
+  "data": {
+    "clientJobId": "7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01",
+    "state": "saved",
+    "kind": "image",
+    "modelId": "fal-ai/flux/schnell",
+    "modelName": "FLUX.1 schnell",
+    "promptId": 42,
+    "refundReason": null,
+    "createdAt": "2026-12-01T12:00:00Z"
+  },
+  "error": null
+}
+```
+
+| `state` | Meaning |
+|---|---|
+| `submitted`, `running`, `finished` | The run is not saved yet. Read it again later. |
+| `saved` | `promptId` is the new prompt. |
+| `refunded` | The run failed. You got the credits back. See `refundReason`. |
+
+A run of another account returns `404`.

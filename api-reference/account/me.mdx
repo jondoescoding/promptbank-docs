@@ -1,0 +1,23 @@
+---
+title: "Get account"
+sidebarTitle: "Get account"
+description: "Read the account, role and scopes of your API key."
+---
+
+<Note>
+  **GET** `https://www.promptbank.club/api/v1/me`
+</Note>
+
+```json
+{
+  "data": {
+    "userId": "5b0c...",
+    "role": "member",
+    "scopes": ["prompts:read", "prompts:write", "vaults:read", "vaults:write"],
+    "canUploadDirectly": false
+  },
+  "error": null
+}
+```
+
+`canUploadDirectly` is `true` when the account can upload output media and attach media to prompts.
