@@ -8,7 +8,7 @@ description: "Change a prompt's text, settings or references."
   **PATCH** `https://www.promptbank.club/api/v1/prompts/{promptId}`
 </Note>
 
-Required scope: `prompts:write`. You can change your own prompts only.
+Required scope: `prompts:write`. You can change your own prompts. Prompt Bank's own accounts can also change the reference media of any prompt, by its ID. They cannot change anything else on it.
 
 <ParamField path="promptId" type="integer" required>
   The prompt ID.
