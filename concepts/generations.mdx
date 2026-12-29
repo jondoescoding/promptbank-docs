@@ -7,14 +7,14 @@ description: "Generations let you queue AI image and video creation through the 
 The generation system in Prompt Bank lets you queue AI image and video creation jobs with a single API call. You describe what you want, choose a model, and the API dispatches the job to fal.ai on your behalf. When the model finishes, the output is saved directly to your vault — no manual download required.
 
 <Warning>
-Generations are **asynchronous**. The response to `POST /api/v1/generations` confirms that your job was queued — it does **not** contain the finished image or video. Use the `statusUrl` from the response to track progress, and expect the output to appear in your vault once the job completes.
+Generations are **asynchronous**. The response to `POST /api/v1/generations` confirms that your job was queued — it does **not** contain the finished image or video. Use [Get generation](/api-reference/generations/status) to follow the job.
 </Warning>
 
 ## How generations work
 
 Queuing a generation follows these steps:
 
-1. **Queue the job** — Send `POST /api/v1/generations` with your prompt, model, and any generation parameters. The API returns HTTP `202 Accepted` with a `clientJobId`, a `falRequestId`, and a `statusUrl`.
+1. **Queue the job** — Send `POST /api/v1/generations` with your prompt, model, and any generation parameters. The API returns HTTP `202 Accepted` with a `clientJobId`.
 2. **Job runs on fal.ai** — Prompt Bank forwards the request to the fal.ai inference infrastructure. Processing time varies by model and content type — images typically finish in seconds; videos may take longer.
 3. **Output saved to your vault** — Once the model finishes, Prompt Bank asynchronously saves the generated media to the vault you specified (or your General vault if you didn't supply a `vaultId`). The asset becomes queryable via the prompts and vault endpoints.
 
@@ -39,10 +39,8 @@ The model decides the output type. You do not set it.
 | `imageInput` | string (URI) | No | — | A single image URL used as the base for image-to-image generation. |
 | `imageInputs` | array (URI) | No | — | Up to 7 image URLs for models that accept multiple input images. |
 | `negativePrompt` | string | No | — | Describes what you want the model to avoid in the output. Maximum 15,000 characters. |
-| `referenceImageUrls` | array (URI) | No | — | Up to 7 image URLs provided as style or content references. |
 | `parameters` | object | No | — | Model-specific parameters passed directly to the fal.ai endpoint. |
 | `vaultId` | integer | No | — | The numeric ID of the vault where output will be saved. Defaults to your General vault. |
-| `imageEditEndpointId` | string | No | — | Specifies an image-editing endpoint variant when using image-edit workflows. |
 
 ## Generation response
 
@@ -53,12 +51,12 @@ A successful `POST /api/v1/generations` returns HTTP `202 Accepted` with the fol
 | `data.success` | `true` when the job was successfully queued. |
 | `data.clientJobId` | A stable identifier you assigned or that Prompt Bank generated. Use this to correlate the job in your own system. |
 | `data.falRequestId` | The request ID assigned by fal.ai. Useful for support or direct fal.ai status lookups. |
-| `data.statusUrl` | A URL you can poll to check whether the job is pending, running, or complete. |
+| `data.statusUrl` | The fal.ai queue address. It needs a fal.ai key. |
 | `error` | `null` on success. Contains an error message string if the request failed. |
 
 ## Where output goes
 
-Generated media is saved asynchronously to the vault identified by the `vaultId` you included in the request. If you omit `vaultId`, the output lands in your General vault. Each output is stored as a prompt entry so you can retrieve, share, or fork it like any other prompt. Because saving is asynchronous, the asset may not appear immediately after the `statusUrl` reports completion — allow a brief moment for the vault to update.
+Generated media is saved asynchronously to the vault identified by the `vaultId` you included in the request. If you omit `vaultId`, the output lands in your General vault. Each output is stored as a prompt entry so you can retrieve, share, or fork it like any other prompt. Because saving is asynchronous, the asset may not appear immediately until the job state is `saved`.
 
 ## Example request and response
 
@@ -79,9 +77,9 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
 {
   "data": {
     "success": true,
-    "clientJobId": "job_01hxyz5555aaaa6666bbbb",
+    "clientJobId": "7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01",
     "falRequestId": "fal-req-abc123def456",
-    "statusUrl": "https://www.promptbank.club/api/v1/generations/job_01hxyz5555aaaa6666bbbb/status"
+    "statusUrl": "https://queue.fal.run/..."
   },
   "error": null
 }

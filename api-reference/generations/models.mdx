@@ -1,0 +1,35 @@
+---
+title: "List models"
+sidebarTitle: "List models"
+description: "The models that you can generate with, and their price."
+---
+
+<Note>
+  **GET** `https://www.promptbank.club/api/v1/models`
+</Note>
+
+Required scope: `prompts:read`.
+
+<ParamField query="kind" type="string">
+  `image` or `video`.
+</ParamField>
+
+```json
+{
+  "data": [
+    {
+      "id": "fal-ai/flux/schnell",
+      "name": "FLUX.1 schnell",
+      "maker": "Black Forest Labs",
+      "kind": "image",
+      "description": "Fast image model",
+      "acceptsImages": false,
+      "settings": [],
+      "price": { "version": 1, "credits": 1, "per": "run" }
+    }
+  ],
+  "error": null
+}
+```
+
+The values above are examples. `per` is `run` or `second`. Each entry in `settings` has `name`, `default` and `values`; send a setting in `parameters`.

@@ -1,10 +1,10 @@
 ---
 title: "Queue generation"
 sidebarTitle: "Queue generation"
-description: "POST /api/v1/generations — queue an AI image or video generation. Requires prompts:write scope. Output is saved asynchronously to a vault."
+description: "POST /api/v1/generations — queue an AI image or video generation. Requires prompts:write scope. The output is saved as a prompt."
 ---
 
-The generations endpoint lets you kick off an AI image or video generation without waiting for the result. You submit your model, prompt, and any options; Prompt Bank enqueues the job, forwards it to fal.ai, and saves the finished output directly to your vault. Your application gets a job ID and a status URL back immediately so it can move on while the generation runs in the background.
+The generations endpoint lets you kick off an AI image or video generation without waiting for the result. You submit your model, prompt, and any options; Prompt Bank enqueues the job, forwards it to fal.ai, and saves the finished output. You get a job ID immediately. Read the job with [Get generation](/api-reference/generations/status). A generation spends credits.
 
 ## Endpoint
 
@@ -17,19 +17,15 @@ POST https://www.promptbank.club/api/v1/generations
 ## Request body
 
 <ParamField body="modelId" type="string" required>
-  The API identifier for your model, such as Recraft V4.1. Use the identifier in API requests, not the display name. You can find model identifiers in the [fal.ai model library](https://fal.ai/models).
+  A model ID from [List models](/api-reference/generations/models).
 </ParamField>
 
 <ParamField body="prompt" type="string" required>
   The generation prompt text. Maximum 15,000 characters. Describes what you want the model to produce.
 </ParamField>
 
-<ParamField body="generationType" type="string" deprecated>
-  Ignored. The model decides whether the output is an image or a video. Requests that still send this field keep working.
-</ParamField>
-
 <ParamField body="clientJobId" type="string">
-  An optional job correlation ID you supply for idempotency and tracking. If omitted, Prompt Bank generates one for you. The value is echoed back in the response and can be used to correlate status checks with the original request.
+  A UUID that you choose. If you send it twice, one run starts. Prompt Bank makes one if you omit it.
 </ParamField>
 
 <ParamField body="negativePrompt" type="string">
@@ -60,13 +56,9 @@ POST https://www.promptbank.club/api/v1/generations
   The numeric ID of the vault where the finished output should be saved. If omitted, the output is saved to your account's General vault.
 </ParamField>
 
-<ParamField body="referenceImageUrls" type="array">
-  An array of image URIs used as style or content references for models that support reference-image conditioning. Maximum 7 items.
-</ParamField>
-
-<ParamField body="imageEditEndpointId" type="string">
-  The model endpoint ID to use for image editing workflows. Supply this when you want to apply an editing model on top of `imageInput` rather than run a standard text-to-image generation.
-</ParamField>
+<Warning>
+  `referenceImageUrls` and `imageEditEndpointId` are retired and return `400`. Send input images in `imageInputs`.
+</Warning>
 
 ## Response — 202 Accepted
 
@@ -83,23 +75,20 @@ POST https://www.promptbank.club/api/v1/generations
 </ResponseField>
 
 <ResponseField name="data.statusUrl" type="string">
-  A URL you can poll to check the status of this generation. The generation is complete when the status transitions to `completed`, at which point the output is available in your vault.
+  The fal.ai queue address. It needs a fal.ai key. Use [Get generation](/api-reference/generations/status) instead.
 </ResponseField>
 
-## Examples
+## Refusals
 
-**Basic image generation**
+A run that cannot start charges nothing. `details` can have `creditsRequired`, `currentBalance` and `priceChanged`.
+
+## Example
 
 ```bash
 curl -X POST https://www.promptbank.club/api/v1/generations \
   -H "Authorization: Bearer pb_live_..." \
   -H "Content-Type: application/json" \
-  -d '{
-    "modelId": "fal-ai/recraft/v4.1/text-to-image",
-    "prompt": "A photorealistic golden retriever puppy sitting in a sunlit meadow",
-    "aspectRatio": "4:5",
-    "batchCount": 2
-  }'
+  -d '{"modelId": "fal-ai/flux/schnell", "prompt": "A puppy in a meadow", "aspectRatio": "4:5"}'
 ```
 
 ```json
@@ -107,44 +96,9 @@ curl -X POST https://www.promptbank.club/api/v1/generations \
   "data": {
     "success": true,
     "clientJobId": "7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01",
-    "falRequestId": "fal_req_0abc123def456789",
-    "statusUrl": "https://www.promptbank.club/api/v1/generations/7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01/status"
+    "falRequestId": "0abc123def456789",
+    "statusUrl": "https://queue.fal.run/..."
   },
   "error": null
 }
 ```
-
-**Video generation with a client-supplied job ID**
-
-```bash
-curl -X POST https://www.promptbank.club/api/v1/generations \
-  -H "Authorization: Bearer pb_live_..." \
-  -H "Content-Type: application/json" \
-  -d '{
-    "modelId": "fal-ai/kling-video/v2/standard/text-to-video",
-    "prompt": "A slow cinematic pan over a misty mountain range at dawn",
-    "aspectRatio": "16:9",
-    "clientJobId": "my-campaign-job-42",
-    "vaultId": 819
-  }'
-```
-
-```json
-{
-  "data": {
-    "success": true,
-    "clientJobId": "my-campaign-job-42",
-    "falRequestId": "fal_req_9xyz987uvw654321",
-    "statusUrl": "https://www.promptbank.club/api/v1/generations/my-campaign-job-42/status"
-  },
-  "error": null
-}
-```
-
-<Warning>
-  This endpoint is **asynchronous**. A 202 response means the job has been accepted and queued — the finished image or video is **not** in the response body. The output appears in your vault only after the generation completes. Poll `data.statusUrl` or listen for a webhook to know when it is ready.
-</Warning>
-
-<Tip>
-  Always supply a `clientJobId` when you fire off multiple jobs in quick succession. A stable, unique ID per job lets you match status updates back to the original request without relying on the auto-generated UUID.
-</Tip>

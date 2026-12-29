@@ -1,56 +1,32 @@
 ---
 title: "Save to vault"
 sidebarTitle: "Save to vault"
-description: "Add an existing prompt to a vault by vault ID. A prompt can belong to many vaults at once — saving to a new vault never removes it from existing vaults."
+description: "Save a prompt into one of your vaults."
 ---
-
-Add an existing prompt to a vault so you can organise and share it alongside related prompts. A single prompt can belong to any number of vaults at the same time — saving it to a new vault never removes it from the vaults it already belongs to.
 
 <Note>
   **POST** `https://www.promptbank.club/api/v1/prompts/{promptId}/save`
 </Note>
 
-## Path parameters
+Required scope: `vaults:write`. You can save your own prompt, or any prompt that you can open.
 
 <ParamField path="promptId" type="integer" required>
-  The unique numeric ID of the prompt you want to save to a vault.
+  The prompt ID.
 </ParamField>
-
-## Request body
 
 <ParamField body="vaultId" type="integer" required>
-  The ID of the vault to add the prompt to.
+  One of your vaults.
 </ParamField>
-
-## Example request
 
 ```bash
 curl -X POST https://www.promptbank.club/api/v1/prompts/42/save \
-  -H 'Authorization: Bearer pb_live_...' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "vaultId": 15
-  }'
+  -H "Authorization: Bearer pb_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"vaultId": 15}'
 ```
-
-## Example response
 
 ```json
-{
-  "data": {
-    "id": 42,
-    "title": "Cinematic sunset portrait",
-    "prompt": "A cinematic portrait at golden hour, warm tones, shallow depth of field",
-    "promptType": "image",
-    "platform": "fal.ai",
-    "status": "active",
-    "images": [],
-    "vaultIds": [7, 15],
-    "createdAt": "2024-06-01T12:00:00Z",
-    "updatedAt": "2024-06-04T11:30:00Z"
-  },
-  "error": null
-}
+{ "data": { "promptId": 42, "vaultId": 15 }, "error": null }
 ```
 
-A successful save returns HTTP **200 OK** with the updated prompt object. Notice that `vaultIds` now contains both the original vault (`7`) and the newly added vault (`15`). A prompt's full list of current vault memberships is always reflected in the `vaultIds` array — you can verify the save succeeded by checking that the target vault ID appears in that array.
+`201` means the API saved the prompt. `200` means the vault already held it.

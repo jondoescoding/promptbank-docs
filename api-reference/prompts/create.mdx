@@ -1,89 +1,97 @@
 ---
 title: "Create prompt"
 sidebarTitle: "Create prompt"
-description: "Save a reusable text prompt with a title and instructions of up to 100,000 characters."
+description: "Save a reusable text prompt."
 ---
 
-Create a text prompt in your account. Supply a title and the prompt text.
-
-<Warning>
-  Member accounts cannot upload finished media. Prompt Bank creates `image` and `video` prompts when you generate the media. To make one, send a [generation request](/api-reference/generations/queue). A request that sends `promptType` `image` or `video`, `imageUrl`, or `referenceMediaUrls` to this endpoint returns `403`.
-</Warning>
+Create a prompt in your account. Required scope: `prompts:write`.
 
 <Note>
   **POST** `https://www.promptbank.club/api/v1/prompts`
 </Note>
 
+<Warning>
+  Member accounts create `text` prompts only, with no media. To make an `image` or `video` prompt, send a [generation request](/api-reference/generations/queue). A member request with `promptType` `image` or `video`, or with any media field, returns `403`.
+</Warning>
+
 ## Request body
 
+The API refuses a field that is not in this list with `400`.
+
 <ParamField body="title" type="string" required>
-  A human-readable name for the prompt. Must be between **1** and **120** characters.
+  1 to 120 characters.
 </ParamField>
 
 <ParamField body="prompt" type="string" required>
-  The full prompt text. The maximum is **100,000** characters for `text` prompts, and **15,000** characters for `image` and `video` prompts.
+  100,000 characters maximum for `text`. 15,000 for `image` and `video`.
 </ParamField>
 
 <ParamField body="promptType" type="string" default="text">
-  The modality of the prompt. Accepted values: `image`, `text`, `video`.
+  `text`, `image` or `video`.
 </ParamField>
 
 <ParamField body="platform" type="string">
-  A label for the platform or tool this prompt targets (e.g. `"fal.ai"`, `"Midjourney"`).
+  The tool the prompt is for, such as `ChatGPT`. Required for `text` prompts.
 </ParamField>
 
 <ParamField body="modelId" type="string">
-  The ID of a fal.ai model, in the form `owner/model`. The owner can be any publisher on fal.ai, for example `fal-ai/recraft/v4.1/text-to-image` or `openai/gpt-image-2.6/sunburst/edit`. The ID can have a maximum of **160** characters. Prompt Bank checks that the model is active before it saves the prompt. **Required when `promptType` is `image` or `video`.**
+  A fal.ai model ID in the form `owner/model`. Required for `image` and `video` prompts.
 </ParamField>
 
 <ParamField body="aspectRatio" type="string">
-  The desired output aspect ratio, e.g. `"4:5"` or `"16:9"`. Maximum **20** characters.
+  Such as `16:9`. Only for `image` and `video` prompts.
 </ParamField>
 
 <ParamField body="vaultId" type="integer">
-  Automatically add the newly created prompt to the vault with this ID.
+  Also add the new prompt to this vault.
 </ParamField>
 
 <ParamField body="imageUrl" type="string">
-  A URI pointing to an image to associate with the prompt (must be a valid URL).
+  One output image or video. Do not send it with `imageUrls`.
+</ParamField>
+
+<ParamField body="imageUrls" type="array">
+  1 to 10 output images or videos, in order. An `image` or `video` prompt needs output media.
 </ParamField>
 
 <ParamField body="referenceMediaUrls" type="array">
-  An array of up to **10** URIs pointing to reference images or videos that provide visual context for generation.
+  Up to 10 reference images or videos.
 </ParamField>
 
-## Example request
+## Example
 
 ```bash
 curl -X POST https://www.promptbank.club/api/v1/prompts \
-  -H 'Authorization: Bearer pb_live_...' \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "title": "Product page writer",
-    "prompt": "Write a product page for {product}. Start with the problem it solves, then list three benefits.",
-    "promptType": "text",
-    "vaultId": 7
-  }'
+  -H "Authorization: Bearer pb_live_..." \
+  -H "Content-Type: application/json" \
+  -d '{"title": "Product page writer", "prompt": "Write a product page for {product}.", "platform": "ChatGPT", "vaultId": 7}'
 ```
 
-## Example response
+A successful request returns `201` with the prompt.
 
 ```json
 {
   "data": {
     "id": 42,
     "title": "Product page writer",
-    "prompt": "Write a product page for {product}. Start with the problem it solves, then list three benefits.",
+    "prompt": "Write a product page for {product}.",
+    "slug": "product-page-writer",
     "promptType": "text",
-    "platform": null,
-    "status": "active",
+    "source": "manual",
+    "platform": "ChatGPT",
+    "status": "completed",
+    "modelId": null,
+    "modelName": null,
+    "aspectRatio": null,
+    "costCredits": null,
+    "completedAt": "2026-12-01T12:00:00Z",
+    "savesCount": 0,
+    "viewsCount": 0,
+    "createdAt": "2026-12-01T12:00:00Z",
+    "updatedAt": "2026-12-01T12:00:00Z",
     "images": [],
-    "vaultIds": [7],
-    "createdAt": "2024-06-01T12:00:00Z",
-    "updatedAt": "2024-06-01T12:00:00Z"
+    "vaultIds": [7]
   },
   "error": null
 }
 ```
-
-A successful creation returns HTTP **201 Created** along with the full prompt object. Save the `id` field — you will need it to retrieve, update, or delete this prompt later.

@@ -18,8 +18,8 @@ GET https://www.promptbank.club/api/v1/api-keys
 
 The response is an array of `ApiKey` objects.
 
-<ResponseField name="id" type="string (UUID)">
-  The unique identifier for the API key. Use this value as the `keyId` path parameter when calling the [Reveal key](/api-reference/api-keys/reveal) or [Revoke key](/api-reference/api-keys/revoke) endpoints.
+<ResponseField name="id" type="string">
+  The unique identifier for the API key. Use this value as the `keyId` path parameter when calling [Revoke key](/api-reference/api-keys/revoke) endpoints.
 </ResponseField>
 
 <ResponseField name="name" type="string">
@@ -31,7 +31,7 @@ The response is an array of `ApiKey` objects.
 </ResponseField>
 
 <ResponseField name="scopes" type="array of strings">
-  The permission scopes granted to this key, e.g. `["prompts:read", "prompts:write"]`.
+  The permission scopes granted to this key, e.g. `["prompts:read", "prompts:write", "vaults:read", "vaults:write"]`.
 </ResponseField>
 
 <ResponseField name="lastUsedAt" type="string (ISO 8601) | null">
@@ -56,17 +56,17 @@ The response is an array of `ApiKey` objects.
 {
   "data": [
     {
-      "id": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "id": "12",
       "name": "Production API Key",
       "keyPrefix": "pb_live_f47a",
-      "scopes": ["prompts:read", "prompts:write"],
+      "scopes": ["prompts:read", "prompts:write", "vaults:read", "vaults:write"],
       "lastUsedAt": "2024-06-10T14:23:01Z",
       "revokedAt": null,
       "expiresAt": null,
       "createdAt": "2024-05-01T09:00:00Z"
     },
     {
-      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "id": "11",
       "name": "Read-only CI Key",
       "keyPrefix": "pb_live_a1b2",
       "scopes": ["prompts:read"],
@@ -81,5 +81,5 @@ The response is an array of `ApiKey` objects.
 ```
 
 <Note>
-  This endpoint is **browser-session only**. It cannot be called with an API key in the `Authorization` header. If you send a Bearer token, the request will be rejected with `401 Unauthorized`. Use this endpoint from your account dashboard or from a server-side context where a valid session cookie is present.
+  This endpoint is **browser-session only**. It cannot be called with an API key in the `Authorization` header. If you send a Bearer token, the request will be rejected with `403 Forbidden`. Use this endpoint from your account dashboard or from a server-side context where a valid session cookie is present.
 </Note>

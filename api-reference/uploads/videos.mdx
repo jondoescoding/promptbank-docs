@@ -1,0 +1,21 @@
+---
+title: "Upload video"
+sidebarTitle: "Upload video"
+description: "Upload one MP4 as prompt output media."
+---
+
+<Note>
+  **POST** `https://www.promptbank.club/api/v1/uploads/videos`
+</Note>
+
+Required scope: `prompts:write`. Only Prompt Bank's own accounts can use this endpoint. Other accounts get `403`.
+
+<ParamField body="contentType" type="string" required>
+  `video/mp4`.
+</ParamField>
+
+<ParamField body="size" type="integer" required>
+  File size in bytes. 100 MB maximum.
+</ParamField>
+
+Send the bytes with `PUT` to the returned `uploadUrl`, then use `url`. The steps are the same as for [images](/api-reference/uploads/images).

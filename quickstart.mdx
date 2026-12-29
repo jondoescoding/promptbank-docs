@@ -30,7 +30,8 @@ This guide walks you through the minimum steps to go from zero to a completed AI
         -d '{
           "title": "Neon cityscape at dusk",
           "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed",
-          "promptType": "text"
+          "promptType": "text",
+          "platform": "ChatGPT"
         }'
       ```
 
@@ -45,6 +46,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
           title: 'Neon cityscape at dusk',
           prompt: 'A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed',
           promptType: 'text',
+          platform: 'ChatGPT',
         }),
       });
 
@@ -57,12 +59,12 @@ This guide walks you through the minimum steps to go from zero to a completed AI
     ```json
     {
       "data": {
-        "id": "prompt_01j9abc123def456",
+        "id": 1001,
         "title": "Neon cityscape at dusk",
         "prompt": "A sprawling cyberpunk city at dusk, neon signs reflecting in rain-soaked streets, cinematic lighting, ultra-detailed",
         "promptType": "text",
-        "platform": null,
-        "status": "active",
+        "platform": "ChatGPT",
+        "status": "completed",
         "images": [],
         "vaultIds": [],
         "createdAt": "2024-11-15T10:23:00.000Z",
@@ -104,13 +106,13 @@ This guide walks you through the minimum steps to go from zero to a completed AI
       ```
     </CodeGroup>
 
-    The API responds immediately with `202 Accepted`. Use the `statusUrl` in the response to poll for the completed result.
+    The API responds immediately with `202 Accepted`. Use the `clientJobId` with [Get generation](/api-reference/generations/status) to follow the job.
 
     ```json
     {
       "data": {
         "success": true,
-        "clientJobId": "my-job-001",
+        "clientJobId": "7f3a1c2e-84d0-4b9e-b12f-3c9e7a4d5f01",
         "falRequestId": "fal_req_abc123xyz",
         "statusUrl": "https://queue.fal.run/fal-ai/recraft/v4.1/text-to-image/requests/fal_req_abc123xyz/status"
       },
@@ -124,7 +126,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
 
     <CodeGroup>
       ```bash curl
-      curl -X POST https://www.promptbank.club/api/v1/prompts/prompt_01j9abc123def456/save \
+      curl -X POST https://www.promptbank.club/api/v1/prompts/1001/save \
         -H "Authorization: Bearer pb_live_..." \
         -H "Content-Type: application/json" \
         -d '{
@@ -134,7 +136,7 @@ This guide walks you through the minimum steps to go from zero to a completed AI
 
       ```javascript fetch
       const response = await fetch(
-        'https://www.promptbank.club/api/v1/prompts/prompt_01j9abc123def456/save',
+        'https://www.promptbank.club/api/v1/prompts/1001/save',
         {
           method: 'POST',
           headers: {
@@ -151,18 +153,10 @@ This guide walks you through the minimum steps to go from zero to a completed AI
       ```
     </CodeGroup>
 
-    A successful response confirms the prompt is now associated with the vault:
+    A successful response confirms the save:
 
     ```json
-    {
-      "data": {
-        "id": "prompt_01j9abc123def456",
-        "title": "Neon cityscape at dusk",
-        "vaultIds": [42],
-        "updatedAt": "2024-11-15T10:25:30.000Z"
-      },
-      "error": null
-    }
+    { "data": { "promptId": 1001, "vaultId": 42 }, "error": null }
     ```
   </Step>
 </Steps>

@@ -78,6 +78,7 @@
             "pages": [
               "api-reference/overview",
               "api-reference/authentication",
+              "api-reference/account/me",
               "api-reference/errors"
             ]
           },
@@ -111,13 +112,16 @@
           {
             "group": "Generations",
             "pages": [
-              "api-reference/generations/queue"
+              "api-reference/generations/queue",
+              "api-reference/generations/status",
+              "api-reference/generations/models"
             ]
           },
           {
             "group": "Uploads",
             "pages": [
-              "api-reference/uploads/images"
+              "api-reference/uploads/images",
+              "api-reference/uploads/videos"
             ]
           },
           {
@@ -125,7 +129,6 @@
             "pages": [
               "api-reference/api-keys/list",
               "api-reference/api-keys/create",
-              "api-reference/api-keys/reveal",
               "api-reference/api-keys/revoke"
             ]
           }

@@ -4,7 +4,7 @@ sidebarTitle: "Add prompts"
 description: "POST /api/v1/vaults/{vaultId}/prompts — add up to 50 existing prompts to a vault in a single request by passing an array of prompt IDs."
 ---
 
-Add one or more existing prompts to a vault in a single request. You supply an array of prompt IDs and the API links each of them to the specified vault. This endpoint is designed for bulk operations — you can add up to 50 prompts at once. The prompts must already exist in your account before you can add them to a vault.
+Add one or more existing prompts to a vault in a single request. You supply an array of prompt IDs and the API links each of them to the specified vault. This endpoint is designed for bulk operations — you can add up to 50 prompts at once. You can add your own prompts and any prompt that you can open.
 
 ## Endpoint
 
@@ -21,7 +21,7 @@ POST https://www.promptbank.club/api/v1/vaults/{vaultId}/prompts
 ## Body parameters
 
 <ParamField body="promptIds" type="integer[]" required>
-  An array of prompt IDs to add to the vault. Must contain between 1 and 50 integer values. Each ID must reference a prompt that exists in your account.
+  An array of prompt IDs to add to the vault. Must contain between 1 and 50 integer values. Each prompt must be one that you can open.
 </ParamField>
 
 ## Request example
@@ -37,14 +37,12 @@ curl -X POST https://www.promptbank.club/api/v1/vaults/7/prompts \
 
 ## Response example
 
-A `201 Created` response is returned on success. The `data` field summarises how many prompts were added and includes the updated prompt count for the vault.
+A `201 Created` response is returned on success. `addedCount` does not include prompts that the vault already held.
 
 ```json
 {
   "data": {
-    "added": 3,
-    "vaultId": 7,
-    "promptCount": 15
+    "addedCount": 3
   },
   "error": null
 }
