@@ -48,7 +48,7 @@ Send one or more fields. The API refuses other fields with `400`. You cannot cha
   Member accounts cannot attach or remove references. These fields return `403`.
 </Warning>
 
-Output media does not change.
+Output media does not change. A reference change applies completely or not at all. If another edit changed the references first, the API returns `409`: read the prompt and try again.
 
 <ParamField body="referenceMediaUrls" type="array">
   Replaces all references. `[]` removes all of them. Do not send it with the two fields below.
